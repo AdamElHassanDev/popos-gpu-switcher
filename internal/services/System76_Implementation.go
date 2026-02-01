@@ -11,7 +11,7 @@ type System76_GpuModeService struct{}
 func (s *System76_GpuModeService) AvailableModes(ctx context.Context) (*Modes, error) {
 
 	modes := Modes{
-		modeMap: map[string]Mode{
+		ModeMap: map[string]Mode{
 			"integrated": {
 				Name: "integrated",
 			},

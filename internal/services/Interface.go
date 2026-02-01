@@ -28,6 +28,6 @@ type Mode struct {
 }
 
 type Modes struct {
-	mu      sync.Mutex
-	modeMap map[string]Mode
+	Mu      sync.Mutex
+	ModeMap map[string]Mode
 }

@@ -5,11 +5,10 @@ import (
 	services "github.com/AdamElHassanLeb/popos-gpu-switcher/internal/services"
 )
 
-var AppMessages *assetmanager.Messages
 
 func main() {
 	var err error
-	AppMessages, err = assetmanager.LoadMessages()
+	msgs, err := assetmanager.LoadMessages()
 	if err != nil {
 		panic(err)
 	}
@@ -17,8 +16,8 @@ func main() {
 	service, err := services.GetGPUService()
 
 	if err != nil {
-		StartUI(service, false)
+		StartUI(service, false, msgs)
 	} else {
-		StartUI(service, true)
+		StartUI(service, true, msgs)
 	}
 }

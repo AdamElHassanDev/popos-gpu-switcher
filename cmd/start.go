@@ -6,11 +6,12 @@ import (
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/driver/desktop"
 	"fyne.io/fyne/v2/widget"
+	assetmanager "github.com/AdamElHassanLeb/popos-gpu-switcher/assetmanager"
 	services "github.com/AdamElHassanLeb/popos-gpu-switcher/internal/services"
 	"github.com/AdamElHassanLeb/popos-gpu-switcher/views"
 )
 
-func StartUI(service services.GpuModeService, serviceStarted bool) {
+func StartUI(service services.GpuModeService, serviceStarted bool, msgs *assetmanager.Messages) {
 	a := app.New()
 
 	if !serviceStarted {
@@ -38,7 +39,7 @@ func StartUI(service services.GpuModeService, serviceStarted bool) {
 			widget.NewButton("Close", func() { w.Close() }), // bottom
 			nil, // left
 			nil, // right
-			views.ListPage(w, service),
+			views.ListPage(w, service, msgs),
 		),
 	)
 
